@@ -1,0 +1,671 @@
+% Independent preprint. Style file pinned in BUILD.md.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\hypersetup{pdftitle={The Disk Limit for Rectangles in Convex Lattice Sets},pdfauthor={}}
+\ShortHeadings{Rectangles in Convex Lattice Sets}{}
+\firstpageno{1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ang}{\mathbb T}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\symd}{\mathbin{\triangle}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\ds}{\,d}
+\newcommand{\arref}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\title{The Disk Limit for Rectangles in Convex Lattice Sets}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How should a convex region enclose $N$ points of the square lattice to produce as many rectangles as possible? We count all orientations and include squares. The maximum is $(3/\pi^3)N^2\log N+O(N^2)$. Its leading term exceeds that of the square grid by about $7.74\%$. A uniform formula, valid even for arbitrarily thin lattice polygons, transfers a continuous rearrangement inequality to the discrete problem. The loss in the leading coefficient controls the squared area distance to a disk. We then resolve a smaller effect of the lattice. Disks attain the first two terms, but the optimum exceeds the disk count by a positive constant times $N^2/\log N$ asymptotically. We identify the limiting boundary displacement of maximizers on this finer scale.
+\end{abstract}
+\begin{keywords}
+lattice points, rectangle counts, rearrangement, stability, shape optimization
+\end{keywords}
+
+\section{Which shape wins?}\label{sec:intro}
+
+The square grid makes it easy to draw rectangles. Every two rows and two columns give one. A disk with the same number of points loses many of these choices, yet gains more tilted rectangles. The trade is close even for a few hundred points, and it can change sign between consecutive grid sizes (Table~\ref{tab:counts}).
+
+Let $P\subset\Z^2$ be finite and \emph{lattice convex}, meaning
+$P=\conv(P)\cap\Z^2$. Write $F(P)$ for the number of unordered four-point subsets forming nondegenerate Euclidean rectangles. A square counts once. We also write $F(K)$ for $F(K\cap\Z^2)$ when $K$ is a convex body. Define
+\[
+ M(N)=\max_{\#P=N,\ P\ \mathrm{lattice\ convex}}F(P).
+\]
+The maximum exists since the counts are integers between zero and $\binom N4$ and a row gives an admissible set. All logarithms are natural. Let $B$ be the closed unit disk. For a body of area $S>0$ set
+\[
+ \alpha(K)=\inf_z \frac{|K\symd(z+\sqrt{S/\pi}\,B)|}{S}.
+\]
+Here and below $|\cdot|$ denotes area for planar sets and Euclidean length for vectors. This distance equals the symmetric difference after rescaling both bodies to unit area and optimizing the translation.
+
+\begin{theorem}[Maximum and stability]\label{thm:main}
+There are absolute constants $c,C>0$ such that every noncollinear lattice convex set of $N$ points with hull $K$ satisfies
+\begin{equation}\label{eq:stab}
+ F(P)\le \big(3/\pi^3-c\alpha(K)^2\big)N^2\log N+C N^2.
+\end{equation}
+Any disk containing exactly $N$ lattice points gives
+\begin{equation}\label{eq:main}
+ F(P_{\rm disk})=\frac{3}{\pi^3}N^2\log N+O(N^2)=M(N)+O(N^2).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Square comparison and rigidity]\label{cor:ratio}
+Disks with exactly $N$ lattice points exist for every $N$. For $N=k^2$ the disk-to-grid ratio tends to
+$6/(\pi(4\log 2-1))=1.0774407\ldots$. Along sequences with $N\to\infty$, the condition $F(P)/M(N)\to1$ is equivalent to eventual noncollinearity and $\alpha(K)\to0$.
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{r rrr rrr r}
+\toprule
+ & \multicolumn{3}{c}{Square grid} & \multicolumn{3}{c}{Disk} & Difference\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$N$ & Parallel & Tilted & Total & Parallel & Tilted & Total & Disk minus grid\\
+\midrule
+81  & 1296 & 748 & 2044 & 1071 & 933 & 2004 & $-40$\\
+289 & 18496 & 16952 & 35448 & 14768 & 20689 & 35457 & $9$\\
+324 & 23409 & 22256 & 45665 & 18575 & 26959 & 45534 & $-131$\\
+484 & 53361 & 56936 & 110297 & 42244 & 68515 & 110759 & $462$\\
+\bottomrule
+\end{tabular}
+\caption{Exact counts. Parallel means parallel to the coordinate axes. Each disk takes the $N$ points closest to $(1,101)/10^5$. Each pair of distinct diagonals with the same midpoint and length gives one rectangle.}\label{tab:counts}
+\end{table}
+
+The proof through Section~\ref{sec:mainproof} is independent of the finer expansion below. Its main issue is uniformity. A long polygon can align almost perfectly with a short lattice vector. A bound for each fixed shape allows its error to grow along such a sequence. We control the variation in angle of a continuous rectangle count, even when its graph has a narrow peak. In the continuum a rearrangement theorem permits a common ellipse. Two copies of the same set, a quarter turn apart, force that ellipse to be close to a disk.
+
+How far does the disk remain optimal? Put $R=\sqrt{N/\pi}$ and $H=\log R$. Coefficients in the next theorem are given by convergent formulas in Sections~\ref{sec:second} and~\ref{sec:profile}.
+
+\begin{theorem}[First departure from the disk]\label{thm:fine}
+There are constants $D_0\in\RR$ and $G>0$ such that, with $Z=\zeta(2)$,
+\begin{align}
+ F(P_{\rm disk})&=\frac{R^4}{16Z}\big(16\pi H+D_0\big)+O(R^{7/2}),\label{eq:disk2}\\
+ M(N)&=\frac{R^4}{16Z}\big(16\pi H+D_0+G/H+o(1/H)\big).\label{eq:third}
+\end{align}
+For any sequence with $M(N)-F(P)=o(N^2/\log N)$, center the hull at its centroid and rescale it to area $\pi$. Write $\rho(\theta)$ for its radial function, with angles measured from the lattice axes. Then
+\[
+ H\,\frac{\rho^2-1}{2}\ \longrightarrow\ g_*
+ \quad\text{in }L^2(0,2\pi),
+\]
+where $g_*$ is nonzero, invariant under the symmetries of the square, and has a negative fourth cosine coefficient. In fact $H\alpha(K)\to\|g_*\|_1/\pi$.
+\end{theorem}
+
+In particular the gain over any such disk is asymptotic to $(3G/(4\pi^4))N^2/\log N$. Proposition~\ref{prop:rate} bounds the error and compares every noncollinear set in our class with the predicted profile. Angular averaging gives the disk limit. The finite part of the sum over directions still distinguishes the lattice axes from the diagonals. Balancing its first variation against the continuous second variation gives the smaller gain in~\eqref{eq:third}.
+
+\begin{figure}[tb]
+\centering
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\input{example.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Disk & Deformed & Change\\
+\midrule
+Axis-parallel & 18575 & 20311 & $+1736$\\
+Tilted & 26959 & 25775 & $-1184$\\
+\midrule
+Total & 45534 & 46086 & $+552$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\small
+$\circ$ removed \qquad $+$ added\\
+Small squares mark the 313 common points.
+\end{minipage}
+\caption{Changing 11 of 324 points. Replace the disk by a dilation of the region with squared radius $1-2a\cos(4\theta)$ for $a=3443/10^5$, keeping the center from Table~\ref{tab:counts}. This increases the number of axis-parallel rectangles enough to offset a loss in tilted ones. The example illustrates a direction of improvement, with no finite optimality claim.}\label{fig:example}
+\end{figure}
+
+\subsection{Relation to existing results}
+
+The square-grid problem appears in \href{https://mathoverflow.net/q/352095}{MathOverflow question 352095}. \citet[Theorem~22 of the long version]{BB} give a two-term formula for the $k$-by-$k$ grid. Its first term is $(4\log 2-1)k^4\log k/\pi^2$. We recover this coefficient by integration. Faster exact algorithms for one grid size and for a table of sizes are given by \citet{BS} and \citet{BP}. Counting axis-parallel rectangles in other shapes, as in \citet{BR}, omits the tilted contribution.
+
+For arbitrary planar points, the repeated-angle bound of \citet{PS} already yields the order $O(N^2\log N)$ as an upper bound. More recently \citet[Theorem~2.3]{LX} bound the ordered count including degeneracies by $2N^2\log N+N$. That convention gives $8F+2N^2-N$. See also \citet{BKNO} for the relation with isosceles triangles and Schr\"odinger waves. We use lattice convexity to obtain a sharp coefficient and a shape theorem. We make no sharp-constant claim for arbitrary planar or lattice point sets.
+
+Orthogonal lattice sums and the continuous rectangle integral occur in the large-box limit of cubic nonlinear Schr\"odinger equations. \citet[Theorem~2.3]{FGH} use bounds on a function and its gradient in weighted supremum spaces. \citet[Theorem~5, part 2]{BGHS} isolate a correction in dimension two for smooth decaying data. The orthogonality constraint is also a split quadratic equation in four variables. Compare the weighted zero count of \citet[Theorem~1.4]{DKMV}, which assumes derivative bounds on the weight. Our input is a discontinuous indicator, and the domain varies with the scale. We give a direct geometric estimate and a finite-part expansion for this setting. We use the Rogers--Brascamp--Lieb--Luttinger inequality \citep{BLL} and the quantitative stability theorem of \citet{CO} in the continuum. The reduction to common real forms, the disk constraint, and the discrete optimization are given below.
+
+
+\section{A formula uniform over all shapes}\label{sec:uniform}
+
+Let $J$ denote counterclockwise rotation by $\pi/2$ and $e_\theta=(\cos\theta,\sin\theta)$. We identify the circle $\ang=\RR/(2\pi\Z)$ with its unit vectors and use unnormalized arc length. For a convex body $K$ define
+\begin{align}
+ W_K(u,v)&=\int_{\RR^2}\prod_{i,j=0}^1
+ \ind_K(z+i v_1u+j v_2Ju)\ds z, \quad u,v\in\RR^2,\label{eq:W}\\
+ L_K(e)&=\int_{\RR^2} W_K(e,v)\ds v,\qquad
+ \calC(K)=\int_{\ang} L_K(e)\ds e.\label{eq:CL}
+\end{align}
+The first expression is an intersection area. It vanishes for $|u||v|>\diam K$ by the diagonal bound. The functional $\calC$ is translation invariant and homogeneous of degree four.
+
+\begin{theorem}[Uniform transfer]\label{thm:transfer}
+For every convex body of area $S\ge 1/2$,
+\begin{equation}\label{eq:transfer}
+ F(K)=\frac{\calC(K)}{16Z}\log\sqrt S+O(S^2),
+\end{equation}
+with an absolute implied constant, independent of position, orientation and aspect ratio. If $d$ is a diameter, $w$ the width perpendicular to it and $T=d/w$, then
+\begin{equation}\label{eq:thin}
+ \calC(K)\ll S^2\frac{\log(2T)}{T}.
+\end{equation}
+\end{theorem}
+
+We first record the elementary comparison for angular sums. For a Lipschitz function $f$ on $\ang$ write $\|f\|_{\rm BV}=\|f\|_\infty+\int_\ang|f'|$. For the full punctured lattice $\Lambda=\Z^2\setminus\{0\}$ or the lattice $\Lambda_*=\{v\in\Z^2:v_1v_2\ne0\}$, set $\widehat u=u/|u|$ and define
+\begin{equation}\label{eq:fp}
+ \calB_\Gamma(f)=\lim_{X\to\infty}\left(
+ \sum_{\substack{u\in\Gamma\\ |u|\le X}}\frac{f(\widehat u)}{|u|^2}
+ -\log X\int_{\ang} f\right),\quad \Gamma\in\{\Lambda,\Lambda_*\}.
+\end{equation}
+
+\begin{lemma}\label{lem:sum}
+The limits in~\eqref{eq:fp} exist, have magnitude $O(\|f\|_{\rm BV})$ and have truncation error $O(\|f\|_{\rm BV}/X)$ for $X\ge1$. For the subcollection of primitive vectors in $\Lambda$,
+\[
+ \sum_{\substack{0<|u|\le X\\u\ {\rm primitive}}}
+ \frac{f(\widehat u)}{|u|^2}
+ =\frac{\log X}{Z}\int_{\ang}f+O(\|f\|_{\rm BV}).
+\]
+\end{lemma}
+\begin{proof}
+A circular sector of radius $X$ contains its area plus $O(X+1)$ lattice points, uniformly in both angles and either boundary convention. Indeed, the unit cells at its boundary lie in a fixed-width neighborhood of two radii and an arc. Removing axes changes the estimate by $O(X+1)$. Integrating angular increments of $f$ against these sector counts gives
+$\sum_{u\in\Gamma,|u|\le X} f(\widehat u)=\tfrac12 X^2\int f+O(X\|f\|_{\rm BV})$ for $X\ge1$.
+Partial summation with weight $X^{-2}$ gives the limit and tail. To enforce primitivity insert $\sum_{a\mid\gcd(u_1,u_2)}\mu(a)$ with the M\"obius function $\mu$. Now use $\sum_{a\ge1}\mu(a)/a^2=1/Z$ and $\sum_{a\ge1}(1+\log a)/a^2<\infty$.%
+\end{proof}
+
+\begin{proof} (Theorem~\ref{thm:transfer})
+\textit{Widths and angular variation.}
+The diameter segment and the extreme points on its two sides form triangles of combined area $dw/2$. Projection into a bounding rectangle gives $dw/2\le S\le dw$. Let $\beta\in[0,\pi/4]$ be the smaller angle of the two side lines with the diameter line. After interchanging sides if necessary, their lengths are bounded by
+\[
+ a=\min(d,w/\sin\beta),\qquad b=\min(d,w/\cos\beta)\le\sqrt2\,w,
+\]
+where $a=d$ at zero. Thus $0\le L_K(e)\le4Sab\ll S^2$. Integrating $a\ll\min(d,w/\beta)$ proves~\eqref{eq:thin}.
+
+For any convex body of diameter $d$, translation by $h$ changes its indicator in $L^1$ by at most $2d|h|$, by slicing in direction $h$. Telescoping the four factors gives an angular Lipschitz bound $O(d|v|)$ for $W_K(e,v)$. At a fixed angle the local support in $v$ is bounded, in the limit, by the rectangle of half-sides $a,b$. More explicitly, the difference quotient can be integrated over the union of the two support boxes, whose side bounds vary continuously. Hence almost everywhere
+\[
+ |L_K'(e)|\ll d\,ab(a+b)\ll S a^2,\qquad
+ \|L_K\|_{\rm BV}\ll S^2,
+\]
+since $\int_0^{\pi/4}\min(d,w/\beta)^2\ds\beta\ll dw$. This estimate controls narrow peaks without a uniform pointwise bound for the derivative.
+
+\textit{Exact discrete multiplicity.}
+Every ordered pair of nonzero integral perpendicular sides has the form
+$v_1u,v_2Ju$ with $u$ primitive and $v\in\Lambda_*$. Dividing the first side by the gcd of its coordinates determines $u$ up to sign. B\'ezout's identity then gives the integral second multiplier. A rectangle has four origins, two orders and two simultaneous sign choices for $(u,v)$. These are exactly its sixteen representations, including for squares. Equivalently, labeling one diagonal in either order and then the other in either order, with the two diagonals interchangeable, gives the same eight ordered corner frames before the sign choice.
+
+\textit{Discretization.}
+Both sides have length at least $r=|u|$, and together project to width at least $r(\sin\beta+\cos\beta)\ge r$. Thus $r\le w$. This projection argument works for any enclosing strip. Equivalently, if the two side projections are $A$ and $B'$, the diagonal projections $A\pm B'$ have mean square $A^2+{B'}^2\ge r^2$. In particular a strip of width less than $\sqrt 2$ allows only axis directions. Suppose first that $w\ge1$. For each pair of parameters replace the count of integral origins by $W_K(u,v)$ with error $O(d+1)$. The intersection is convex, possibly a segment, point or empty. A convex region of diameter $d$ has perimeter $O(d)$, so the same unit-cell argument applies, with a direct length bound in lower dimension. Per direction at most $4ab/r^2$ pairs require this estimate, including boundary contacts. Over all directions the total error is
+\[
+ O\big(d S\log(2w)\big)=O(S^2).
+\]
+
+The function $W_K(e,v)$ is even separately in the two coordinates by changing the origin. On the positive quadrant it is nonincreasing in each coordinate by convexity. For mesh $r$ the integral on each cell is bracketed by the two opposite corner values times $r^2$. Summing the differences telescopes to the two axes. Each axis contributes at most $S(1+a/r)$ or $S(1+b/r)$ before multiplication by $r^2$. Consequently
+\[
+ \sum_{v\in\Lambda_*} W_K(u,v)=r^{-2}L_K(\widehat u)+O(Sd/r),\qquad r\le w .
+\]
+We used $W_K(u,v)=W_K(\widehat u,rv)$. Since $\sum_{0<|u|\le w}|u|^{-1}\ll w$, the total error is $O(Sdw)=O(S^2)$. By Lemma~\ref{lem:sum},
+\[
+ 16 F(K)=Z^{-1}\calC(K)\log w+O(S^2).
+\]
+Replacing $\log w$ by $\log\sqrt S$ costs $O(S^2)$ by~\eqref{eq:thin} since $S/w^2\in[T/2,T]$. If $w<1$, there is no rectangle and $1/2\le S\le T$. Equation~\eqref{eq:thin} again suffices.
+\end{proof}
+
+The $O(S^2)$ scale in this uniform statement is necessary. For $K=[0,m-1]\times[0,1]$ there are exactly $\binom m2$ rectangles, since projection onto the vertical axis forces $r\le1$ and hence axis directions. The logarithmic term in~\eqref{eq:transfer} is $o(S^2)$ by~\eqref{eq:thin}.
+
+
+\section{Why the limiting body is a disk}\label{sec:mainproof}
+
+\begin{proposition}[Continuous deficit]\label{prop:rearr}
+For every convex body $K$ of area $\pi$,
+\begin{equation}\label{eq:rearr}
+ \calC(K)\le \calC(B)-c_1\alpha(K)^2,\qquad \calC(B)=16\pi,
+\end{equation}
+where $c_1>0$ is absolute.
+\end{proposition}
+
+\begin{proof}
+Identify $\RR^2$ with $\mathbb C$. Parameterize signed side lengths by
+$v=2r(\cos b,\sin b)$ and translate the origin to the rectangle center $z$. The half-diagonals have arguments $\theta+b$ and $\theta-b$, where $e=e_\theta$. The map of the angle torus has determinant of absolute value two and degree two, hence preserves its integral. Since $\ds v=4r\ds r\ds b$, setting $w=r e^{i(\theta+b)}$ and writing $\delta$ for the difference of the arguments gives
+\[
+ \calC(K)=4\int_0^{2\pi}\int_{\mathbb C^2}
+ \prod_{\pm}\ind_K(z\pm w)\ind_K(z\pm e^{i\delta}w)
+ \ds z\ds w\ds\delta .
+\]
+Put $z=(X+iY)/2$, $w=(X-iY)/2$. The real Jacobian is $1/4$. With $\phi=\delta/2$, $c=\cos\phi$, $s=\sin\phi$, the four arguments are
+\[
+ X,\quad iY,\quad e^{i\phi}(cX+sY),\quad i e^{i\phi}(-sX+cY).
+\]
+Thus $\calC(K)$ is twice the integral over $0\le\phi\le\pi$ of the multilinear form with coefficient rows
+\begin{equation}\label{eq:rows}
+ (1,0),\quad (0,1),\quad (c,s),\quad (-s,c)
+\end{equation}
+applied to the indicators of $K,-iK,e^{-i\phi}K,-i e^{-i\phi}K$. The outside rotations act on the sets. The rows are real, as required by the rearrangement inequality \citep{BLL}. Replacing the four sets by $B$ increases the integral weakly for every angle.
+
+We check the hypotheses of \citet[Definitions~2.1 and 2.5--2.7, Theorem~2.1]{CO} on the compact interval $[\pi/6,\pi/3]$. All rows are surjective as maps to $\RR$, no pair is parallel, and any three kernels intersect trivially. Normalize the common one-dimensional half-length to one by a dilation. Each row as a unit vector saturates just its own strip. For the first strip, fixing $x\in[\max(c,s),1]$ leaves exactly the interval
+\[
+ \frac{sx-1}{c}\le y\le\frac{1-cx}{s}.
+\]
+Its length has left derivative $-c/s-s/c<0$ at one. A quarter turn exchanges the two rows of each basis up to sign, and reflection in the angle bisector exchanges the bases. This proves strict admissibility for all rows. The cited theorem gives a uniform deficit at least a constant times the square of the distance to the common orbit, measured by the maximum of the four symmetric differences.
+
+To relate this distance to $\alpha$, suppose an orbit element has error $\eta$. Its four sets are translates of one centered area-$\pi$ ellipse $E$. Using only the first two comparisons and rotating the second back, we obtain $|E\symd(v+iE)|\le2\eta$ for some $v$. Centering maximizes overlap. Indeed, the two intersections at translations $v$ and $-v$ are negatives of each other, and their Minkowski average lies in the centered intersection. Apply Brunn--Minkowski, treating zero overlap separately. Write $E=\{x:x^\top Qx\le1\}$ with $Q$ symmetric positive definite of determinant one. Adding the inequalities for $E$ and $iE$ gives $(\operatorname{tr} Q)|x|^2\le2$, hence $E\cap iE\subset B$. Equal areas imply
+\[
+ |E\symd B|\le |E\symd iE|\le 2\eta,\qquad \pi\alpha(K)\le3\eta .
+\]
+Taking the infimum and integrating over the indicated interval proves the deficit. Finally, in any fixed direction, two rows of the disk at heights $y,y'$ allow a pair of horizontal coordinates of measure $4(1-\max(y^2,{y'}^2))$. Integrating over $[-1,1]^2$ gives $L_B=8$, whence $\calC(B)=16\pi$.
+\end{proof}
+
+\subsection{Passing to exactly \(N\) points}
+
+For noncollinear lattice convex $P$ the hull is a lattice polygon. By Pick's theorem $1/2\le S\le N$, where $S=|\conv P|$. For any body of area $S$ write $K^\circ$ for its translate and homothetic copy of area $\pi$ with centroid zero. Theorems and estimates below use no rotation in this normalization. For $K=\conv P$, Theorem~\ref{thm:transfer} yields
+\begin{equation}\label{eq:whole}
+ F(P)=\frac{\calC(K^\circ)}{32Z\pi^2}S^2\log S+O(N^2).
+\end{equation}
+Proposition~\ref{prop:rearr} gives~\eqref{eq:stab} using $Z=\pi^2/6$, with $c$ reduced if needed to keep the coefficient positive. Small $S<1$ causes no difficulty since the displayed main term is then nonpositive.
+
+Choose a center outside all perpendicular bisectors of pairs of lattice points. Its $N$ nearest points are the lattice points of a closed disk. Any disk with $N$ points has area $N+O(\sqrt N)$ by the unit-cell estimate. Applying~\eqref{eq:transfer} to this disk itself proves~\eqref{eq:main}. Collinear sets have zero count. The necessity of $\alpha\to0$ follows at once from~\eqref{eq:stab}. For sufficiency, $\alpha\to0$ bounds the normalized diameter. Indeed, the normalized body is in a strip of width at most $2\pi/\diam K^\circ$, so an unbounded diameter subsequence would have a further subsequence with vanishing disk overlap. Bounded normalized diameter gives $N=S+O(\sqrt S+1)$. Moreover $\calC$ is Lipschitz in symmetric difference on bodies of bounded diameter, by telescoping~\eqref{eq:W} and integrating over a bounded support. This proves sufficiency by~\eqref{eq:whole}.
+
+For an independent check of the grid constant take the unit square $Q$. By symmetry use a first octant direction of slope $t\in[0,1]$ and nonnegative side lengths. Put $x=v_1/\sqrt{1+t^2}$ and $y=v_2/\sqrt{1+t^2}$. The Jacobian cancels the angular density.
+
+With $a_+=\max(a,0)$ we find
+\[
+ \calC(Q)=32\int_0^1\int_0^\infty\int_0^\infty
+ (1-x-ty)_+(1-tx-y)_+\ds x\ds y\ds t
+ =\frac83(4\log 2-1).
+\]
+Indeed, on $x\ge y$ put $z=1-(1+t)y$ and integrate $(z-u)(z-tu)$ for $0\le u=x-y\le z$. Doubling and integrating in $y$ gives $(3-t)/(12(1+t))$. Apply~\eqref{eq:transfer} to $(k-1)Q$. The coefficient of $k^4\log k$ is $(4\log 2-1)/\pi^2$, in agreement with \citet{BB}. In terms of $N=k^2$ this coefficient is halved. This completes the proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:ratio}.
+
+\section{The next coefficient for bounded normalized diameter}\label{sec:second}
+
+From here on the diameter of the unscaled body $K$ is bounded by a fixed $D\ge2$. Constants may depend on $D$. The estimates are uniform in the body and its translation. In addition to~\eqref{eq:CL}, define
+\begin{align}
+ M_K(f)&=\int_{\RR^2} W_K(x,f)\ds x,\quad f\in\ang, \nonumber\\
+ I_K&=\int_\ang\int_{\RR^2}W_K(x,f)\log |x|\ds x\ds f, \nonumber\\
+ \calD(K)&=\calB_\Lambda(L_K)+\calB_{\Lambda_*}(M_K)+I_K
+             -\calC(K)\zeta'(2)/Z .\label{eq:D}
+\end{align}
+The two circle functions have the same integral $\calC(K)$ by polar coordinates in the remaining variable and $W_K(re,f)=W_K(e,rf)$. They have uniformly bounded Lipschitz norms by the translation estimate. The logarithm is locally integrable. In Theorem~\ref{thm:fine} the constant is $D_0=\calD(B)$.
+
+\begin{proposition}\label{prop:second}
+For $t\ge2$,
+\begin{equation}\label{eq:second}
+ F(tK)=\frac{t^4}{16Z}\big(\calC(K)\log t+\calD(K)\big)+O_D(t^{7/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First drop primitivity and put $Q(y)=\sum_{u\in\Lambda,v\in\Lambda_*}W_K(u,v/y)$. For $y\ge1$ split at $U=\sqrt y$. The contribution of $|u|\le U$, divided by $y^2$, is
+\[
+ \sum_{0<|u|\le U}\frac{L_K(\widehat u)}{|u|^2}+O_D(U/y)
+ =\calC(K)\log U+\calB_\Lambda(L_K)+O_D(1/U).
+\]
+This follows by the same monotone quadrature as before, with per-vector error $O_D(1+y/|u|)$ before division.
+
+For $|u|>U$ fix $v$ and write $f=\widehat v$. The remaining sum uses mesh $|v|/y$ in $x$ with a circular cutoff $|x|>|v|/U$. Put
+$A(f,h)=\int_{|x|>h} W_K(x,f)\ds x$.
+Only $|v|\le DU$ contribute. For each $v$ the unnormalized sum differs from $(y/|v|)^2 A(f,|v|/U)$ by $O_D(1+y/|v|)$. Indeed the integrand is uniformly Lipschitz inside its support disk apart from the circular cutoff, which meets $O_D(1+y/|v|)$ cells. Summing and dividing by $y^2$ gives an error $O_D(1/U)$.
+
+The resulting sum splits as
+\[
+ \sum_{\substack{v\in\Lambda_*\\ |v|\le U}}\frac{M_K(\widehat v)}{|v|^2}
+ +\frac1{U^2}\sum_{v\in\Lambda_*} T_K(v/U),\qquad
+ T_K(hf)=\frac{A(f,h)-\ind_{h\le1}M_K(f)}{h^2}.
+\]
+For $0<h\le1$ the last formula equals $-\int_{|x|\le1}W_K(x,hf)\ds x$ by scaling. Thus $T_K$ is bounded and uniformly Lipschitz up to the circle from inside. For $h>1$ it is uniformly Lipschitz by the annulus area bound and the Lipschitz estimate on $W_K$, and vanishes for $h>D$. The second sum with its prefactor equals $\int T_K+O_D(1/U)$, including the omitted axes. Fubini gives $\int T_K=I_K$ since
+$\int_0^\infty(\ind_{h<r}-\ind_{h\le1})\ds h/h=\log r$
+and the absolute integral is $|\log r|$.
+Lemma~\ref{lem:sum} handles the first sum. Combining both ranges gives
+\[
+ Q(y)=y^2\big(\calC(K)\log y+\calB_\Lambda(L_K)+\calB_{\Lambda_*}(M_K)+I_K\big)
+       +O_D(y^{3/2}).
+\]
+The same estimate holds for $1/D\le y<1$ by boundedness, and $Q(y)=0$ below $1/D$.
+
+The integral-origin approximation for $16F(tK)$ is
+$t^2\sum_{a\le Dt}\mu(a)Q(t/a)$. The origin error is $O_D(t^3\log(2t))$, since at most $O_D(t^2\log(2t))$ pairs satisfy $|u||v|\le Dt$. In the expansion of $Q$ the errors sum to $O_D(t^{7/2})$ after multiplication by $t^2$. Extending the main sums to infinity costs $O_D(t^3)$ since $\sum_{a>Dt}a^{-2}(1+|\log(t/a)|)\ll_D1/t$. Finally $\sum\mu(a)(\log a)/a^2=\zeta'(2)/Z^2$. This proves~\eqref{eq:second}.
+\end{proof}
+
+For any body containing $N$ lattice points in total whose area-$\pi$ normalization has diameter at most $D$, the scale is $t=R+O_D(1)$ by the same cell estimate. Thus
+\begin{equation}\label{eq:N}
+ \frac{16Z}{R^4} F(K)=H\calC(K^\circ)+\calD(K^\circ)+O_D(R^{-1/2}).
+\end{equation}
+This proves~\eqref{eq:disk2}. For a maximizing sequence the bound on the normalized diameter follows from Theorem~\ref{thm:main}. It remains to compare nearby shapes to the disk with enough precision to retain terms of order $1/H$.
+
+
+\subsection{Evaluating the disk coefficient}\label{sec:evaluate}
+
+For clarity, the constants in~\eqref{eq:D} can be evaluated without integrating over four corners. Write $f=(c,s)=(\cos\phi,\sin\phi)$ in the first quadrant, using absolute values in the other quadrants. The disk formula for the intersection area is
+\[
+ W_B(e,rf)=4\int_{\substack{X,Y\ge0\\X^2+Y^2\le1}}
+ \ind_{2X\ge rc}\ind_{2Y\ge rs}\ds X\ds Y .
+\]
+Indeed the center coordinates of the rectangle enter the largest squared corner radius through their absolute values plus the two half-lengths. Put $X=t\cos b$, $Y=t\sin b$ and $m_b=\min(\cos b/c,\sin b/s)$. Integrating $r$ up to $2t m_b$ with weight $r$ gives
+\[
+ M_B(f)=4\pi\int_0^{\pi/2}m_b^2\ds b
+ =2\pi\left(\frac{\phi-cs}{s^2}+\frac{\pi/2-\phi-cs}{c^2}\right),
+\]
+with the continuous value $\pi^2$ on the axes. With weight $r\log r$, the radial integral including $4t\ds t$ gives $2m_b^2(\log(2m_b)-3/4)$. Split at $b=\phi$, use reflection symmetry, then put $x=\sin b/\sin\phi$ on $b\le\phi$. Since
+$\int_0^{\pi/2}\sin\phi\,(1-x^2\sin^2\phi)^{-1/2}\ds\phi=\operatorname{arctanh}(x)/x$, this yields
+\[
+ I_B=32\pi\int_0^1 x\operatorname{arctanh}(x)(\log(2x)-3/4)\ds x
+ =32\pi\left(\frac{\log 2}2+\frac{\pi^2}{16}-\frac98\right).
+\]
+For the last equality, the power series of $\operatorname{arctanh}$ gives integrals $1/2$ and $\pi^2/16-3/4$ against $x$ and $x\log x$, respectively, by partial fractions. Together with $L_B=8$ these formulas reduce $D_0$ to two radial lattice sums with the tails in Lemma~\ref{lem:sum}.
+
+\section{Changing the boundary of the disk}\label{sec:variation}
+
+Throughout this section $K$ has area $\pi$ and tends to $B$ in Hausdorff distance. This is the relevant regime for the centroid-normalized hulls in Theorem~\ref{thm:fine}. To see this, first translate for convergence in area, using Theorem~\ref{thm:main}. For each fixed $\varepsilon>0$ we eventually have $(1-\varepsilon)B\subset K$, since a separating line would remove a disk cap of fixed positive area. A point of norm at least $1+\varepsilon$ together with $\tfrac12 B$ would likewise force a positive area outside $B$. Thus the convergence is Hausdorff, and the centroids tend to zero.
+
+Let $\rho$ be the radial function and put
+\[
+ p=(\rho^2-1)/2,\quad \delta=\|p\|_\infty,\quad m=\|p\|_2 .
+\]
+The measure on $\ang$ is still arc length. We have $\int p=0$ and $|K\symd B|=\|p\|_1$. We use
+\begin{equation}\label{eq:lip}
+ \operatorname{Lip}(p)=O(\sqrt\delta),\qquad \delta\ll m^{2/3}.
+\end{equation}
+Indeed the body lies between circles of radii $1+O(\delta)$. The radial function is Lipschitz since its reciprocal is the support function of the polar body, which is bounded. At points of differentiability the outward normal makes an angle $\gamma$ with the radius with $\cos\gamma\ge(1-O(\delta))/(1+O(\delta))$ by the inner ball. Thus $|\rho'|=\rho|\tan\gamma|\ll\sqrt\delta$. Even a bounded Lipschitz constant gives the second estimate by integrating on an arc about a maximum of $|p|$.
+
+\subsection{A corner identity}
+
+Fix a direction $\theta$ and write $x,y$ for coordinates along $e_\theta,Je_\theta$. For $z=(x,y)\in K$ set
+\[
+ A_\theta(z)=\big|\{(u,v): |u|\le |x|,\ |v|\le |y|,\
+       \text{at least one of }(u,y),(x,v),(u,v)\text{ lies outside }K\}\big|.
+\]
+All points in this display are expressed in the chosen coordinates. In the integral defining $L_K$ use the two horizontal and two vertical coordinates of the rectangle. Select the corner with both coordinates largest in absolute value. Ties have measure zero. Each of four choices contributes equally, since exchanging the two horizontal or the two vertical coordinates preserves measure. Thus, for $k(\psi)=|\cos\psi\sin\psi|$,
+\begin{align}
+ L_K(e_\theta)&=16\int_K |xy|\ds z-4\int_K A_\theta(z)\ds z,\label{eq:corner}\\
+ \calC(K)&=16\pi+32m^2-4\int_\ang\int_K A_\theta(z)\ds z\ds\theta .\label{eq:deficit}
+\end{align}
+Here the first term of~\eqref{eq:corner} is $16\int k(\psi-\theta)(1/4+p(\psi)+p(\psi)^2)\ds\psi$ in polar coordinates, and $\int k=2$.
+
+\subsection{First variation of the arithmetic coefficient}
+
+Define a continuous function and a linear functional by
+\begin{equation}\label{eq:linear}
+ h(\psi)=16\calB_\Lambda\big(\theta\mapsto k(\psi-\theta)\big),
+ \qquad \calL(p)=\int_\ang h(\psi)p(\psi)\ds\psi .
+\end{equation}
+Continuity follows from uniform convergence in Lemma~\ref{lem:sum}. In particular the definition keeps track of the actual orientation in the lattice.
+
+\begin{lemma}\label{lem:linear}
+Uniformly as $K$ tends to $B$ under the stated normalization,
+\[
+ \calD(K)-D_0=\calL(p)+o(m).
+\]
+\end{lemma}
+\begin{proof}
+For the corner loss we can restrict $z$ to $-\,\delta\le (|z|^2-1)/2\le\delta$ since the coordinate box of any point deeper inside is in $K$. If $(u,y)$ escapes then $x^2-u^2\le4\delta$, confining $u$ to intervals of total length $O(\min(|x|,\delta/|x|))$. The other adjacent corner obeys the analogous bound. Escape of the diagonal corner implies both bounds. Integrating in the angle of $z$, splitting at $|\cos(\psi-\theta)|=\sqrt\delta$ and similarly for sine, gives
+\[
+ \sup_\theta\int_K A_\theta(z)\ds z=O(\delta^2\log(2/\delta)).
+\]
+Values at zero coordinates are understood by continuity of the length bound. By~\eqref{eq:corner},
+\[
+ L_K(e_\theta)-L_B(e_\theta)
+ =16\int k(\psi-\theta)p(\psi)\ds\psi+O(\delta^2\log(2/\delta)).
+\]
+The error has uniformly bounded Lipschitz norm, using the bound for $L_K$ and the Lipschitz property of $k$. Apply~\eqref{eq:fp} with cutoff $X=m^{-2}$. The error contributes $O(\delta^2\log(2/\delta)\log X+1/X)=o(m)$ by~\eqref{eq:lip}. The linear term gives~\eqref{eq:linear} by uniform convergence. Integration also gives $\calC(K)-\calC(B)=o(m)$ since $\int p=0$.
+
+It remains to control the other two terms of~\eqref{eq:D}. For $f\in\ang$ put $b=\min(|f_1|,|f_2|)$. We claim that
+\begin{equation}\label{eq:Mbound}
+ |M_K(f)-M_B(f)|\ll m\min(1,\delta/b),
+\end{equation}
+using the bound $O(m)$ on the axes. Telescope the four indicators, anchor each term at the vertex $z$ carrying $\ind_K-\ind_B$, and write the remaining three vertices as $z+A_jx$. Each $A_j$ is a similarity of ratio $|f_1|, |f_2|$ or $1$, corresponding to two sides and the diagonal. All products vanish for $|x|>4$ once $\delta$ is small. Replace the three other indicators by disk indicators with the anchor moved to $z/|z|$. For each anchored term the resulting integral in $x$ is constant in the direction of $z$, by rotation invariance and commutation with every $A_j$. It vanishes after integration against $\ind_K-\ind_B$ by equal areas.
+
+For a similarity of ratio $a>0$, the replacement can differ only in the inverse image of an annulus of thickness $O(\delta)$ about the unit circle. Within $|x|\le4$ its area is $O(\min(1,\delta/a))$. Indeed the annulus in a ball of radius $4a$ has area $O(a\delta)$ when $a\ge\delta$, by integrating the arc lengths, and the inverse Jacobian is $a^{-2}$. This proves~\eqref{eq:Mbound} since $\|p\|_1\ll m$. The same argument with weight $\log |x|$ bounds the corresponding difference by $O(m\min(1,\sqrt{\delta/b}))$ by Cauchy--Schwarz. Integrating in $f$ gives $I_K-I_B=o(m)$.
+
+For $\calB_{\Lambda_*}$ again truncate at $X=m^{-2}$, with tail $O(1/X)$. In the sector $1\le j\le i\le X$ the summand for $v=(i,j)$ is $O(m\delta/(ij))$ by~\eqref{eq:Mbound}. Symmetry of the bound covers the other sectors. The subtracted integral times $\log X$ is $O(m\delta\log(2/\delta)\log X)$. Both contributions are $o(m)$. The exclusion of the axes here is essential to this estimate.
+\end{proof}
+
+\subsection{Second variation of the continuous count}
+
+Write $w(s)=|\cot(s/2)|$. For $0<a<1/4$ define
+\begin{align*}
+ w_a(s)&=w(s)\ind_{\min(|\sin(s/2)|,|\cos(s/2)|)\ge a},\\
+ \calQ_a(p)&=4\int_{\ang^2} w_a(s)(p(\psi)-p(\psi+s))^2\ds s\ds\psi-32m^2 .
+\end{align*}
+Write $\calQ$ for the limit as $a\downarrow0$, possibly infinite on $L^2$. The angular cutoff will be removed only after maximizing a quadratic expression.
+
+\begin{lemma}\label{lem:quad}
+For each fixed $a$ as above,
+\begin{equation}\label{eq:quadlower}
+ \calC(B)-\calC(K)\ \ge\ \calQ_a(p)-o_a(m^2).
+\end{equation}
+For a fixed smooth mean-zero function $g$ and $p=\varepsilon g$,
+\begin{equation}\label{eq:quadequal}
+ \calC(B)-\calC(K)=\varepsilon^2\calQ(g)+o(\varepsilon^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $z=r e_\psi$, $\beta=\psi-\theta$ and $t=(r^2-1)/2$, so $\ds z=\ds t\ds\psi$. First keep only angles with $\min(|\cos\beta|,|\sin\beta|)\ge a$. Only $-\delta\le t\le p(\psi)$ matters. For the horizontal replacement $(u,y)$ consider the reflected endpoint $z'=(-x,y)$, at angle $\psi'=\psi+\pi-2\beta$. Inside the coordinate box an interval is missing from the row precisely when $t>p(\psi')$. Indeed the row contains $z$, and by the inner disk it contains $(0,y)$ for small enough $\delta$ depending on $a$.
+
+In that case let $l$ be the length cut off at $z'$. The boundary point at its other end has angle within $O_a(l)$ of $\psi'$. Its squared radius divided by two differs from that of $z'$ by $-|x|l+l^2/2$. Also $l=O_a(\delta)$ by the inner disk. Using~\eqref{eq:lip} we obtain
+\[
+ l=\big(1+o_a(1)\big)\frac{(t-p(\psi'))_+}{|\cos\beta|}.
+\]
+This is a relative estimate, since the error in evaluating $p$ at the reflected angle is $O_a(\sqrt\delta\,l)$. Multiplying by $2|y|$ and integrating in $t$ gives the horizontal contribution to the missing area integral,
+\[
+ \big(1+o_a(1)\big)|\tan\beta|\,(p(\psi)-p(\psi+\pi-2\beta))_+^2 .
+\]
+For the vertical replacement the analogous expression has $|\cot\beta|$ and angle $\psi-2\beta$.
+
+We give details on intersections of the missing strips and on the diagonal corner. The two strip lengths are each $O_a(\delta)$, so their overlap is at most $O_a(\delta)$ times the sum of the two strip areas. Hence adding the strip contributions gives a lower bound up to $o_a(m^2)$ after integration. In each integral replace $\beta$ by the reflected angular increment $s=\pi-2\beta$ or $s=-2\beta$ modulo $2\pi$. The double coverage cancels the Jacobian, and both weights become $w_a$. Interchanging the two angles replaces the positive-part square by half the full square under the integral. The factor four in~\eqref{eq:deficit} now gives~\eqref{eq:quadlower}.
+
+For $p=\varepsilon g$ and fixed cutoff, a missing diagonal corner satisfies both $x^2-u^2\le4\delta$ and $y^2-v^2\le4\delta$. Its area for each $z$ is $O_a(\varepsilon^2)$ on a radial layer of thickness $O(|\varepsilon|)$. This gives equality to second order on the retained angles. We still need a bound independent of the cutoff. Reflect the coordinate axes so $x,y\ge0$. For an escaping diagonal point, comparison with $z\in K$ and the $O(|\varepsilon|)$ Lipschitz bound on $p$ imply
+\[
+ (x-u)(x+u)+(y-v)(y+v)
+ \le C_g|\varepsilon|\big((x-u)+(y-v)\big).
+\]
+Both points have radius bounded below, so their angular distance is bounded by a constant times their Euclidean distance. At least one of $x+u,y+v$ is at most $C_g|\varepsilon|$. The same argument for an escaping adjacent point uses just the changed coordinate. Thus $A_\theta(z)=O_g(|\varepsilon|)$ uniformly, and the excluded angles contribute $O_g(a\varepsilon^2)$ after radial integration. Now let $a\downarrow0$. The uncut integral is finite for smooth $g$ since its squared difference vanishes quadratically at zero.
+\end{proof}
+
+
+\section{The limiting displacement and the gain}\label{sec:profile}
+
+Let $P_n$ denote the real orthogonal projection on the span of $\cos(n\theta),\sin(n\theta)$ for $n\ge1$, and $P_0$ the constant projection, in $L^2(\ang,\ds\theta)$. Define
+\begin{equation}\label{eq:eig}
+ q_n(a)=8\int_\ang w_a(s)(1-\cos ns)\ds s-32,\qquad
+ q_n=\lim_{a\downarrow0}q_n(a).
+\end{equation}
+Each limit is finite. Parseval gives $\calQ_a(p)=\sum_n q_n(a)\|P_n p\|_2^2$. We have $q_1=0$, as expected from translations. For every $n\ge2$ there is a common $\kappa>0$ with $q_n(a)\ge\kappa$ for all sufficiently small $a$. Indeed
+$w(s)\ge 1+\cos s$ almost everywhere since $w(s)=(1+\cos s)/|\sin s|$. The integral of $(1+\cos s)(1-\cos ns)$ is $2\pi$ and cutting out the exceptional arcs loses at most $O(a)$, uniformly in $n$.
+
+The function $h$ of~\eqref{eq:linear} is even and $\pi/2$-periodic. Set
+\begin{equation}\label{eq:profile}
+ g_*=\sum_{n\ge2}\frac{P_n h}{2q_n},\qquad
+ G=\sum_{n\ge2}\frac{\|P_n h\|_2^2}{4q_n}.
+\end{equation}
+The series converge in $L^2$ and in $\RR$, respectively. The constant part of $h$ has no effect since $\int p=0$.
+
+\begin{lemma}\label{lem:positive}
+The fourth cosine coefficient of $h$ is strictly negative. In particular $G>0$.
+\end{lemma}
+
+\begin{proof}
+The fourth cosine coefficient of $k(\theta)=|\sin(2\theta)|/2$ is $-2/(3\pi)$. By uniform convergence in~\eqref{eq:linear} it suffices to show that
+\[
+ \calB_\Lambda(\cos4\theta)=\lim_{X\to\infty}
+ \sum_{0<|u|\le X}\frac{P(u)}{|u|^6}>0,\qquad
+ P(x,y)=x^4-6x^2y^2+y^4 .
+\]
+For $t>0$ put $\Phi(t)=\sum_{u\in\Z^2} P(u)e^{-\pi t|u|^2}$. With $A_j=\sum_{k\in\Z} k^j e^{-\pi t k^2}$ for $j=0,2,4$ (unit weight for $j=0$), this is $2A_4 A_0-6A_2^2$. For $t\ge1$, $A_4\ge A_2>0$, $A_0\ge1$ and $A_2\le 2\sum_{k\ge1} k^2/20^k<1/3$. Hence $\Phi(t)>0$. Poisson summation gives $\Phi(t)=t^{-5}\Phi(1/t)$, so it is positive for all $t$. Indeed applying $P((i/2\pi)\nabla)$ to $t^{-1}e^{-\pi|\xi|^2/t}$ gives $t^{-5}P(\xi)e^{-\pi|\xi|^2/t}$ because the lower terms cancel.
+
+Finally $(\pi^3/2)\int_\eta^\infty t^2\Phi(t)\ds t$ is the series above with multiplier $e^{-z}(1+z+z^2/2)$ at $z=\pi\eta|u|^2$. The termwise identity is absolutely convergent for $\eta>0$. These multipliers decrease from one to zero as $z$ increases. By partial summation and the radial convergence already proved, the integral tends to $\calB_\Lambda(\cos4\theta)$ as $\eta\downarrow0$. Positivity on $[1,2]$ suffices for strict positivity of the limit.
+\end{proof}
+
+\subsection{An explicit fourfold deformation}\label{sec:four}
+
+Write $b_4=\calB_\Lambda(\cos 4\theta)$. Subtracting consecutive terms of~\eqref{eq:eig} gives $q_n-q_{n-1}=32/n$ for odd $n\ge3$ and $32/(n-1)$ for even $n\ge2$. Indeed, on $(0,\pi)$ multiply the difference of the cosines by $\cot(s/2)$ to obtain $\sin(ns)+\sin((n-1)s)$, and double the integral. Thus $q_4=160/3$ and
+\[
+ P_4 g_*=-\frac{b_4}{10\pi}\cos(4\theta),\qquad
+ G\ge \frac{8b_4^2}{15\pi}>0 .
+\]
+The lower bound uses just this one mode. In the construction below it corresponds to $p=-a\cos(4\theta)$ with $a=b_4/(10\pi H)$. This region is strictly convex for $|a|<1/18$. In fact, writing $u=\rho^2$, the numerator of its polar curvature is
+$u-u''/2+3(u')^2/(4u)\ge1-18|a|$.
+Figure~\ref{fig:example} uses a rational value close to this prescription. For the count one orders lattice points by the squared gauge
+\[
+  \frac{(x^2+y^2)^3}{(x^2+y^2)^2-2a(x^4-6x^2y^2+y^4)}
+\]
+in coordinates relative to the center. The gap after the 324th point is strictly positive by exact rational comparison.
+
+\subsection{Optimization at fixed cardinality}
+
+We prove Theorem~\ref{thm:fine}. First consider exact maximizers or any sequence as in that theorem. The preceding compactness argument applies. The centroid condition implies
+$\int_\ang e_\theta(1+2p(\theta))^{3/2}\ds\theta=0$,
+so $\|P_1p\|_2=O(m^2)$ by Taylor expansion. Since $P_0p=0$, Lemma~\ref{lem:quad} at a small fixed cutoff gives $\calC(B)-\calC(K^\circ)\ge\kappa m^2/2$ for large $N$. Compare~\eqref{eq:N} with the disk estimate and use Lemma~\ref{lem:linear}. We get
+\[
+ (\kappa/2)Hm^2\le O(m)+o(1/H)+O(R^{-1/2}),\qquad m=O(1/H).
+\]
+Thus $g_N=Hp$ stays bounded in $L^2$, with $P_1g_N\to0$. Write
+\[
+ V_N=H\left(\frac{16Z F(P)}{R^4}-16\pi H-D_0\right).
+\]
+For each sufficiently small fixed $a$, the two variation lemmas give
+\begin{align}
+ V_N&\le \calL(g_N)-\calQ_a(g_N)+o_a(1)\nonumber\\
+ &\le G_a-\kappa\left\|\sum_{n\ge2}P_n g_N-g_a\right\|_2^2+o_a(1),\label{eq:squares}
+\end{align}
+where $G_a,g_a$ are defined by~\eqref{eq:profile} with $q_n(a)$ in place of $q_n$. The second line follows by completing the square in every mode. The common positive lower bound and Parseval imply $G_a\to G$ and $g_a\to g_*$ in $L^2$. This proves the upper bound for the maximum.
+
+Conversely, fix a mean-zero trigonometric polynomial $g$ with no first harmonic and use the area-$\pi$ domain $K_H$ of radial function $\sqrt{1+2g/H}$. For large $H$ this is strictly convex, since the boundary converges to the circle in $C^2$ and hence has positive curvature. Translate and dilate it to enclose exactly $N$ lattice points. To justify this choice, use the gauge of $K_H$ about the origin. For each pair of lattice points, the set of possible centers giving equal gauges has area zero. On each line parallel to the difference of the points the equality compares a convex function with a fixed translate. Off the line through the two points the function is strictly convex, so its fixed-step difference is strictly increasing. The exceptional line has area zero. Fubini and countable union give a center with no ties. Dilation to the $N$th point then works. Its factor is $R+O_g(1)$.
+
+Apply~\eqref{eq:N} using $K_H$ as the normalized body, since all the coefficients are translation invariant. Lemmas~\ref{lem:linear} and~\ref{lem:quad} give
+$V_N=\calL(g)-\calQ(g)+o_g(1)$
+for these sets. Choosing finite Fourier truncations of $g_*$ and then increasing the cutoff makes the limit approach $G$. Thus~\eqref{eq:third} holds, and $V_N\to G$ for every sequence under consideration. Taking a limit superior in~\eqref{eq:squares} and then $a\downarrow0$ gives $\|g_N-g_*\|_2\to0$.
+
+For completeness, the best translation in $\alpha$ cannot remove the nonzero distortion. For a centroid-zero body $K^\circ$ close to $B$, any minimizing translate $v+B$ has $|v|\le 3$ by overlap. Comparing first moments on the symmetric difference yields $\pi|v|\le 4|K^\circ\symd(v+B)|$. Since $\pi\alpha(K)\le\|p\|_1$, we have $|v|=O(1/H)$. The radial function of $v+B$ satisfies $(\rho_v^2-1)/2=v\cdot e_\theta+O(|v|^2)$ uniformly, by solving $|\rho_v e_\theta-v|=1$. Thus
+\[
+ \pi H\alpha(K)=\|g_*-Hv\cdot e_\theta\|_1+o(1)\ge\|g_*\|_1+o(1).
+\]
+The inequality follows by pairing antipodal angles since $g_*$ is $\pi$-periodic. Taking zero translation gives the matching upper bound. This finishes the proof.
+
+\subsection{A quantitative remainder}\label{sec:rate}
+
+The rate below uses only power bounds on the errors. We include it to specify the uniformity of the expansion. We do not expect these exponents to be sharp.
+
+\begin{proposition}\label{prop:rate}
+The remainder $o(1/H)$ inside the parentheses in~\eqref{eq:third} is $O(H^{-6/5})$. Write $\Delta_N=16ZH(M(N)-F(P))/R^4$. Uniformly for all noncollinear lattice convex sets and all sufficiently large $N$, the centroid-normalized hull satisfies
+\begin{equation}\label{eq:all}
+ \|Hp-g_*\|_1^2\ll \Delta_N+H^{-1/5}.
+\end{equation}
+The same estimate holds with the $L^2$ norm if $\alpha(K)$ is less than an absolute positive constant.
+\end{proposition}
+
+The coefficient bound below gives $g_*$ a continuous representative. For large $H$, $\|Hp-g_*\|_1/H$ is exactly the area of the symmetric difference with the region of squared radius $1+2g_*/H$. Its axes are fixed by the lattice.
+
+\begin{proof}
+First take $\Delta_N\le1$. The bound $m\ll 1/H$ above still holds uniformly, since the comparison with the disk allows an extra $1/H$ and~\eqref{eq:stab} still gives uniform convergence to the disk. In Lemma~\ref{lem:linear} the error is $O(m^{4/3}\log^2(2/m))$. Indeed the two finite parts cost at most $O((\delta^2+m\delta)\log^2(2/m)+m^2)$, the logarithmic moment costs $O(m\sqrt\delta)$, and~\eqref{eq:lip} applies. Here and below bounds at $m=0$ are understood by continuity.
+
+For the angular cutoff in Lemma~\ref{lem:quad}, assume $\delta/a^2$ is sufficiently small. Write $L=\operatorname{Lip}(p)$ and $\eta=L/a+\delta/a^2$. On retained angles the inner circle ensures that each reflected strip length is at most $O(\delta/a)$, by dividing a squared coordinate difference of size $O(\delta)$ by a length at least $a/2$. Moving along this strip changes the angle by $O(l)$, since the radius stays bounded below. The endpoint error $O(Ll+l^2)$ divided by $|\cos\beta|l$ or $|\sin\beta|l$ is therefore $O(\eta)$ when $l>0$. Replacing $r$ by one costs $O(\delta)$ relatively. Overlap costs at most a fraction $O(\delta/a^2)$ of the strip areas. As $\int w_a\ll\log(2/a)$, for small $\eta$ we obtain
+\begin{align*}
+ -O(\eta m^2\log(2/a))\ \le\ 
+ &\calC(B)-\calC(K)-\calQ_a(p)\\
+ &\le O\big(\eta m^2\log(2/a)+\delta^3/a^2+a\delta L\big).
+\end{align*}
+The extra upper errors bound the diagonal loss by two strips of lengths $O(\delta/a)$ on the radial layer, and the excluded angles by $A_\theta(z)\ll L$ on that layer. The latter follows from the escape inequality in Lemma~\ref{lem:quad}, with $C_g|\varepsilon|$ replaced by a constant times $L$.
+
+We also have
+\[
+ \|P_n h\|_2\ll \log(2n)/n^2,\quad
+ 0\le q_n-q_n(a)\ll n^2a^2,\quad
+ G_a-G+\|g_a-g_*\|_2^2\ll a^2
+ \qquad(n\ge2).
+\]
+Indeed the coefficients of $k$ are $O(n^{-2})$ by piecewise integration by parts twice. The finite part for the $n$th harmonic is $O(\log(2n))$ by truncating at $X=n$ in Lemma~\ref{lem:sum}, since the variation is $O(n)$. At zero the excluded integrand in~\eqref{eq:eig} is $O(n^2|s|)$ in local coordinates, and at $\pi$ it is $O(|s-\pi|)$. The final bound follows by summing against $\|P_n h\|_2^2$ and using the uniform lower bound on the denominators.
+
+For the upper estimate take $a=H^{-1/9}$. Then $\eta\ll H^{-2/9}$ by~\eqref{eq:lip}. The error in~\eqref{eq:squares} is $O(H^{-1/5})$, including the $O(H^{-2})$ contribution of the first harmonic and the $O(HR^{-1/2})$ counting error. Replacing $G_a,g_a$ by $G,g_*$ and reducing the distance coefficient if needed gives
+\[
+ V_N\le G-c_2\|Hp-g_*\|_2^2+O(H^{-1/5})
+\]
+for some $c_2>0$.
+
+For a matching trial let $J_0=\lfloor H^{1/8}\rfloor$, $g=\sum_{n=2}^{J_0}P_n g_*$ and $p=g/H$. The coefficient bound gives $\delta\ll H^{-1}$, $L\ll H^{-1}\log^2 H$ and $\|p''\|_\infty\ll J_0\log H/H$. Thus the same strict convexity and dilation argument works. Use $a=H^{-1/4}$ in the upper bound on the continuous loss and $\calQ_a\le\calQ$. After multiplication by $H^2$ the errors there are $O(H^{-1/4}\log^2 H)$ or smaller. The missed gain in $\calL(g)-\calQ(g)$ is $O(J_0^{-2})$ by the coefficient bound. This gives $V_N\ge G-O(H^{-1/5})$ for the trial. Comparing first with a maximizer and then with a candidate of deficit $\Delta_N$ proves the expansion and the $L^2$ estimate for $\Delta_N\le1$.
+
+It remains to allow $\Delta_N>1$. If $\alpha(K)$ is sufficiently small, the cap and centroid argument at the start of Section~\ref{sec:variation} puts the normalized hull within a fixed small Hausdorff distance of $B$. We can use the same quadratic lower bound on the continuous loss and the bound $|\calD(K^\circ)-D_0|\ll m$. Comparing with the disk in~\eqref{eq:N} gives
+$H^2m^2\ll Hm+\Delta_N+1$, hence $H^2m^2\ll\Delta_N$.
+This proves the remaining $L^2$ bound, which also controls the $L^1$ norm. Otherwise~\eqref{eq:stab} and~\eqref{eq:main} give $\Delta_N\gg H^2$, while $\|p\|_1\le2\pi$ since the centroid is interior. This proves~\eqref{eq:all}.
+\end{proof}
+
+\section{Scope and verification}\label{sec:scope}
+
+The maximum over lattice convex sets is a different problem from the maximum over freely selected points. The intersection-area calculation uses all lattice points of the body. Arbitrary deletions would invalidate this passage. The expansion describes the approach to a disk and the first boundary correction in $L^2$. It does not determine the winning finite configuration or a threshold for any particular grid size.
+
+The supplementary code counts small examples by diagonals and by sides. A Lean 4 file proves the exact sixteen-to-one correspondence for every finite set of lattice points, the width constraint in every strip, the interval calculation for strict admissibility, the ellipse containment, the two-axis summation bound, and several algebraic steps. The transfer from lattice sums to integrals, the continuous inequalities and the asymptotic optimization rely on the mathematical proofs above. The Lean file is a partial verification.
+
+\paragraph{Disclosure.}
+OpenAI Codex was used for mathematical derivations, literature checks, writing, implementation and verification. The checks described here are local. No independent human review is claimed. The original text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+
+\begin{thebibliography}{10}
+
+\bibitem[Babichev and Babichev(2026)]{BB}
+Dmitry Babichev and Sergey Babichev.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2026.26}{Counting all lattice rectangles in the square grid in near-linear time}.
+\emph{MFCS}, LIPIcs 386, article 26, 2026.
+\href{https://arxiv.org/pdf/2604.22456v2\#page=18}{Long version, Theorem 22}.
+
+\bibitem[Babichev and Pinchuk(2026)]{BP}
+Dmitry Babichev and Denis Pinchuk.
+Counting all lattice rectangles in $O(N\log N)$ word operations.
+\arref{2612.27466}, 2026.
+
+\bibitem[Babichev and Shpakova(2026)]{BS}
+Dmitry Babichev and Tatiana Shpakova.
+Counting lattice rectangles in $n^{o(1)}$ bit operations.
+\arref{2612.27194}, 2026.
+
+\bibitem[Bennett et~al.(2026)Bennett, Kova\v c, Nakamura, and Oliveira]{BKNO}
+Jonathan Bennett, Vjekoslav Kova\v c, Shohei Nakamura, and Itamar Oliveira.
+Rectangles, triangles and Schr\"odinger waves.
+\arref{2606.30178}, 2026.
+
+\bibitem[Bogdan and Rus(2020)]{BR}
+Teofil Bogdan and Mircea Dan Rus.
+Counting the lattice rectangles inside Aztec diamonds and square biscuits.
+\arref{2007.13472}, 2020.
+
+\bibitem[Brascamp et~al.(1974)Brascamp, Lieb, and Luttinger]{BLL}
+Herm Jan Brascamp, Elliott H. Lieb, and Joaquin M. Luttinger.
+\href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals}.
+\emph{Journal of Functional Analysis}, 17, 227--237, 1974.
+
+\bibitem[Buckmaster et~al.(2016)Buckmaster, Germain, Hani, and Shatah]{BGHS}
+Tristan Buckmaster, Pierre Germain, Zaher Hani, and Jalal Shatah.
+Effective dynamics of the nonlinear Schr\"odinger equation on large domains.
+\arref{1610.03824}, 2016.
+
+\bibitem[Christ and O'Neill(2017)]{CO}
+Michael Christ and Kevin O'Neill.
+Maximizers of Rogers--Brascamp--Lieb--Luttinger functionals in higher dimensions.
+\arref{1712.00109}, 2017.
+
+\bibitem[Dymov et~al.(2023)Dymov, Kuksin, Maiocchi, and Vl\u{a}du\c{t}]{DKMV}
+Andrey Dymov, Sergei Kuksin, Alberto Maiocchi, and Sergei Vl\u{a}du\c{t}.
+A refinement of Heath-Brown's theorem on quadratic forms.
+\arref{2110.13873v5}, 2023.
+
+\bibitem[Faou et~al.(2013)Faou, Germain, and Hani]{FGH}
+Erwan Faou, Pierre Germain, and Zaher Hani.
+The weakly nonlinear large box limit of the 2D cubic nonlinear Schr\"odinger equation.
+\arref{1308.6267}, 2013.
+
+\bibitem[Lai and Xu(2026)]{LX}
+Xudong Lai and Shixiang Xu.
+Sharp endpoint decoupling for the paraboloid in three dimensions.
+\arref{2612.26385}, 2026.
+
+\bibitem[Pach and Sharir(1992)]{PS}
+J\'anos Pach and Micha Sharir.
+\href{https://www.sciencedirect.com/science/article/pii/009731659290094B}{Repeated angles in the plane and related problems}.
+\emph{Journal of Combinatorial Theory, Series A}, 59, 12--22, 1992.
+\end{thebibliography}
+\end{document}
+

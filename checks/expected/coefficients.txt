@@ -1,0 +1,18 @@
+square grid coefficient of k^4 log k and coefficient of k^4 0.17960078744839372 -0.08456706153277205
+log moments, square and disk -4.3271678926250985 -16.24340472377528
+cutoff  square_B  square_B-reference  disk_D0  cos4 finite part  g4  G_partial
+  64 -0.084834764 -0.0002677 -3.8022129 2.5044726 -0.0797198 1.2689851
+ 128 -0.084725587 -0.0001585 -3.7779784 2.5065881 -0.0797872 1.2708816
+ 256 -0.084598392 -3.133e-05 -3.7450046 2.5073639 -0.0798119 1.2716260
+ 512 -0.084586683 -1.962e-05 -3.7427301 2.5075132 -0.0798166 1.2717939
+1024 -0.084573734 -6.673e-06 -3.7394280 2.5075941 -0.0798192 1.2718686
+cos4 via Gaussian theta transformation 2.5076548343665053
+ellipse shear 0.080000 loss/u^2 7.6334805 (prediction 8)
+ellipse shear 0.040000 loss/u^2 7.8242473 (prediction 8)
+ellipse shear 0.020000 loss/u^2 7.9141334 (prediction 8)
+ellipse shear 0.010000 loss/u^2 7.9575865 (prediction 8)
+ellipse shear 0.005000 loss/u^2 7.9789266 (prediction 8)
+ellipse shear 0.002500 loss/u^2 7.9894986 (prediction 8)
+ellipse shear 0.001250 loss/u^2 7.9947595 (prediction 8)
+ellipse shear 0.000625 loss/u^2 7.9973863 (prediction 8)
+Numerical cross-checks passed. These rounded values are diagnostics.
